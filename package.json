@@ -1,0 +1,25 @@
+{
+  "name": "tpm_be_miniproject3_christianandries_be-3",
+  "version": "1.0.0",
+  "description": "Kebun Kecilku REST API dengan Express, MySQL, dan Prisma",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "Christian Andries",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}
