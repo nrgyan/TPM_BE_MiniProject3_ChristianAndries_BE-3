@@ -49,4 +49,8 @@ const login = async (req, res, next) => {
   }
 };
 
-module.exports = { register, login };
+const profil = (req, res) => {
+  sukses(res, 200, "Berhasil mengambil profil", req.user);
+};
+
+module.exports = { register, login, profil };
