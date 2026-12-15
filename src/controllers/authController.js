@@ -7,7 +7,7 @@ const { sukses, gagal } = require("../utils/response");
 const register = async (req, res, next) => {
   try {
     const nama = req.body.nama.trim();
-    const email = req.body.email.trim();
+    const email = req.body.email.trim().toLowerCase();
 
     const sudahAda = await prisma.user.findUnique({ where: { email } });
     if (sudahAda) {
@@ -28,7 +28,7 @@ const register = async (req, res, next) => {
 
 const login = async (req, res, next) => {
   try {
-    const email = req.body.email.trim();
+    const email = req.body.email.trim().toLowerCase();
     const user = await prisma.user.findUnique({ where: { email } });
 
     const passwordBenar = user && (await bcrypt.compare(req.body.password, user.password));
