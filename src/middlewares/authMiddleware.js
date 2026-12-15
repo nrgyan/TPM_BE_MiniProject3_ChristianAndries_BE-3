@@ -4,15 +4,23 @@ const { gagal } = require("../utils/response");
 
 const cekToken = (req, res, next) => {
   const header = req.headers.authorization;
-  if (!header || !header.startsWith("Bearer ")) {
-    return gagal(res, 401, "Silakan login dulu");
+  if (!header) {
+    return gagal(res, 401, "Token tidak ada, silakan login dulu");
+  }
+
+  const [tipe, token] = header.split(" ");
+  if (tipe !== "Bearer" || !token) {
+    return gagal(res, 401, "Format token salah, gunakan Bearer <token>");
   }
 
   try {
-    const isiToken = jwt.verify(header.split(" ")[1], config.jwtSecret);
+    const isiToken = jwt.verify(token, config.jwtSecret);
     req.user = { id: isiToken.id, email: isiToken.email };
     next();
   } catch (err) {
+    if (err.name === "TokenExpiredError") {
+      return gagal(res, 401, "Token sudah kedaluwarsa, silakan login lagi");
+    }
     return gagal(res, 401, "Token tidak valid");
   }
 };
