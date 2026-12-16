@@ -36,6 +36,7 @@ const tambah = async (req, res, next) => {
         nama: nama.trim(),
         jumlah,
         jenisId,
+        userId: req.user.id,
       },
       include: { jenis: true },
     });
