@@ -50,7 +50,7 @@ const ubah = async (req, res, next) => {
   try {
     const { nama, jumlah, jenisId } = req.body;
     const data = await prisma.tanaman.update({
-      where: { id: Number(req.params.id) },
+      where: { id: req.tanaman.id },
       data: {
         nama: nama.trim(),
         jumlah,
@@ -66,7 +66,7 @@ const ubah = async (req, res, next) => {
 
 const hapus = async (req, res, next) => {
   try {
-    await prisma.tanaman.delete({ where: { id: Number(req.params.id) } });
+    await prisma.tanaman.delete({ where: { id: req.tanaman.id } });
     res.status(204).send();
   } catch (err) {
     next(err);

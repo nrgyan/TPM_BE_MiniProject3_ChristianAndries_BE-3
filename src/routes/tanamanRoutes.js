@@ -1,14 +1,14 @@
 const express = require("express");
 const tanamanController = require("../controllers/tanamanController");
 const { cekId, validasiTanaman } = require("../middlewares/validator");
-const { cekToken } = require("../middlewares/authMiddleware");
+const { cekToken, cekPemilik } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
 
 router.get("/", tanamanController.ambilSemua);
 router.get("/:id", cekId, tanamanController.ambilSatu);
 router.post("/", cekToken, validasiTanaman, tanamanController.tambah);
-router.put("/:id", cekToken, cekId, validasiTanaman, tanamanController.ubah);
-router.delete("/:id", cekToken, cekId, tanamanController.hapus);
+router.put("/:id", cekToken, cekId, cekPemilik, validasiTanaman, tanamanController.ubah);
+router.delete("/:id", cekToken, cekId, cekPemilik, tanamanController.hapus);
 
 module.exports = router;

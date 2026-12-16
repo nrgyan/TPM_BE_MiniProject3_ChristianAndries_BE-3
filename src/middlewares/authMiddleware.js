@@ -39,4 +39,22 @@ const cekToken = async (req, res, next) => {
   }
 };
 
-module.exports = { cekToken };
+const cekPemilik = async (req, res, next) => {
+  try {
+    const tanaman = await prisma.tanaman.findUnique({
+      where: { id: Number(req.params.id) },
+    });
+    if (!tanaman) {
+      return gagal(res, 404, "Tanaman tidak ditemukan");
+    }
+    if (tanaman.userId !== req.user.id) {
+      return gagal(res, 403, "Tanaman ini bukan milikmu, jadi tidak bisa diubah atau dihapus");
+    }
+    req.tanaman = tanaman;
+    next();
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { cekToken, cekPemilik };
