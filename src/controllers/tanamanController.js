@@ -1,10 +1,15 @@
 const prisma = require("../utils/prismaClient");
 const { sukses, gagal } = require("../utils/response");
 
+const relasi = {
+  jenis: true,
+  user: { select: { id: true, nama: true } },
+};
+
 const ambilSemua = async (req, res, next) => {
   try {
     const data = await prisma.tanaman.findMany({
-      include: { jenis: true },
+      include: relasi,
       orderBy: { id: "asc" },
     });
     sukses(res, 200, "Berhasil mengambil data tanaman", data);
@@ -17,7 +22,7 @@ const ambilSatu = async (req, res, next) => {
   try {
     const data = await prisma.tanaman.findUnique({
       where: { id: Number(req.params.id) },
-      include: { jenis: true },
+      include: relasi,
     });
     if (!data) {
       return gagal(res, 404, "Tanaman tidak ditemukan");
@@ -38,7 +43,7 @@ const tambah = async (req, res, next) => {
         jenisId,
         userId: req.user.id,
       },
-      include: { jenis: true },
+      include: relasi,
     });
     sukses(res, 201, "Tanaman berhasil ditambahkan", data);
   } catch (err) {
@@ -56,7 +61,7 @@ const ubah = async (req, res, next) => {
         jumlah,
         jenisId,
       },
-      include: { jenis: true },
+      include: relasi,
     });
     sukses(res, 200, "Tanaman berhasil diubah", data);
   } catch (err) {
