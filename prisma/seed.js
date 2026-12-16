@@ -1,16 +1,27 @@
+const bcrypt = require("bcrypt");
 const prisma = require("../src/utils/prismaClient");
 
 const kosongkanTabel = async () => {
   await prisma.tanaman.deleteMany();
   await prisma.jenis.deleteMany();
+  await prisma.user.deleteMany();
 
   // supaya id kembali mulai dari 1 setiap seeder dijalankan
   await prisma.$executeRawUnsafe("ALTER TABLE `Tanaman` AUTO_INCREMENT = 1");
   await prisma.$executeRawUnsafe("ALTER TABLE `Jenis` AUTO_INCREMENT = 1");
+  await prisma.$executeRawUnsafe("ALTER TABLE `User` AUTO_INCREMENT = 1");
 };
 
 const main = async () => {
   await kosongkanTabel();
+
+  const demo = await prisma.user.create({
+    data: {
+      nama: "Demo Kebun",
+      email: "demo@kebunkecilku.com",
+      password: await bcrypt.hash("demo12345", 10),
+    },
+  });
 
   const indoor = await prisma.jenis.create({ data: { nama: "Indoor" } });
   const outdoor = await prisma.jenis.create({ data: { nama: "Outdoor" } });
@@ -40,9 +51,11 @@ const main = async () => {
     { nama: "Cabai Rawit", jumlah: 2, jenisId: herbal.id },
   ];
 
-  await prisma.tanaman.createMany({ data: daftar });
+  await prisma.tanaman.createMany({
+    data: daftar.map((tanaman) => ({ ...tanaman, userId: demo.id })),
+  });
 
-  console.log("Seeder selesai, 4 jenis dan 20 tanaman sudah masuk");
+  console.log("Seeder selesai, 1 user demo, 4 jenis, dan 20 tanaman sudah masuk");
 };
 
 main()
