@@ -23,11 +23,12 @@ model Jenis {
 }
 
 model Tanaman {
-  id      Int    @id @default(autoincrement())
+  id      Int     @id @default(autoincrement())
   nama    String
   jumlah  Int
+  foto    String?
   jenisId Int
-  jenis   Jenis  @relation(fields: [jenisId], references: [id])
+  jenis   Jenis   @relation(fields: [jenisId], references: [id])
   userId  Int
-  user    User   @relation(fields: [userId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
 }
