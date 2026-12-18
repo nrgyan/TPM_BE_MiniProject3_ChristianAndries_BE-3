@@ -1,5 +1,6 @@
 const prisma = require("../utils/prismaClient");
 const { sukses, gagal } = require("../utils/response");
+const { hapusFile } = require("../utils/file");
 
 const relasi = {
   jenis: true,
@@ -57,6 +58,7 @@ const tambah = async (req, res, next) => {
 
 const ubah = async (req, res, next) => {
   const fotoBaru = lokasiFoto(req.file);
+  const fotoLama = req.tanaman.foto;
   try {
     const { nama, jumlah, jenisId } = req.body;
     const dataBaru = {
@@ -74,6 +76,9 @@ const ubah = async (req, res, next) => {
       include: relasi,
     });
 
+    if (fotoBaru && fotoLama) {
+      await hapusFile(fotoLama);
+    }
     sukses(res, 200, "Tanaman berhasil diubah", data);
   } catch (err) {
     next(err);
