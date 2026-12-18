@@ -88,6 +88,7 @@ const ubah = async (req, res, next) => {
 const hapus = async (req, res, next) => {
   try {
     await prisma.tanaman.delete({ where: { id: req.tanaman.id } });
+    await hapusFile(req.tanaman.foto);
     res.status(204).send();
   } catch (err) {
     next(err);
