@@ -1,4 +1,5 @@
 const { gagal } = require("../utils/response");
+const { hapusFile } = require("../utils/file");
 
 const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -7,6 +8,13 @@ const teksKosong = (nilai) => typeof nilai !== "string" || nilai.trim() === "";
 const bukanAngkaBulat = (nilai) => {
   if (typeof nilai === "boolean" || nilai === null || nilai === "") return true;
   return !Number.isInteger(Number(nilai));
+};
+
+const tolakDanHapusFoto = async (req, res, pesan) => {
+  if (req.file) {
+    await hapusFile(`uploads/${req.file.filename}`);
+  }
+  return gagal(res, 400, pesan);
 };
 
 const cekId = (req, res, next) => {
@@ -50,16 +58,16 @@ const validasiJenis = (req, res, next) => {
 const validasiTanaman = (req, res, next) => {
   const { nama, jumlah, jenisId } = req.body || {};
   if (teksKosong(nama)) {
-    return gagal(res, 400, "Nama tanaman harus diisi");
+    return tolakDanHapusFoto(req, res, "Nama tanaman harus diisi");
   }
   if (bukanAngkaBulat(jenisId)) {
-    return gagal(res, 400, "Jenis tanaman harus dipilih");
+    return tolakDanHapusFoto(req, res, "Jenis tanaman harus dipilih");
   }
   if (bukanAngkaBulat(jumlah) || Number(jumlah) < 1) {
-    return gagal(res, 400, "Jumlah pot minimal 1");
+    return tolakDanHapusFoto(req, res, "Jumlah pot minimal 1");
   }
   if (Number(jumlah) > 20) {
-    return gagal(res, 400, "Jumlah pot maksimal 20");
+    return tolakDanHapusFoto(req, res, "Jumlah pot maksimal 20");
   }
   next();
 };

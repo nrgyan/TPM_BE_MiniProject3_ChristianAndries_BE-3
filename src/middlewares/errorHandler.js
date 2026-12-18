@@ -1,7 +1,12 @@
 const { gagal } = require("../utils/response");
+const { hapusFile } = require("../utils/file");
 
 const errorHandler = (err, req, res, next) => {
   console.log(err.message);
+
+  if (req.file) {
+    hapusFile(`uploads/${req.file.filename}`);
+  }
 
   if (err.type === "entity.parse.failed") {
     return gagal(res, 400, "Format JSON tidak valid");

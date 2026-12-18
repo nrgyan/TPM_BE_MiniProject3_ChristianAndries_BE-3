@@ -52,6 +52,7 @@ const tambah = async (req, res, next) => {
     });
     sukses(res, 201, "Tanaman berhasil ditambahkan", data);
   } catch (err) {
+    await hapusFile(fotoBaru);
     next(err);
   }
 };
@@ -81,6 +82,7 @@ const ubah = async (req, res, next) => {
     }
     sukses(res, 200, "Tanaman berhasil diubah", data);
   } catch (err) {
+    await hapusFile(fotoBaru);
     next(err);
   }
 };
