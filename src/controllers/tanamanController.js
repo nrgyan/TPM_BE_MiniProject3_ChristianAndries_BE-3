@@ -56,17 +56,24 @@ const tambah = async (req, res, next) => {
 };
 
 const ubah = async (req, res, next) => {
+  const fotoBaru = lokasiFoto(req.file);
   try {
     const { nama, jumlah, jenisId } = req.body;
+    const dataBaru = {
+      nama: nama.trim(),
+      jumlah: Number(jumlah),
+      jenisId: Number(jenisId),
+    };
+    if (fotoBaru) {
+      dataBaru.foto = fotoBaru;
+    }
+
     const data = await prisma.tanaman.update({
       where: { id: req.tanaman.id },
-      data: {
-        nama: nama.trim(),
-        jumlah: Number(jumlah),
-        jenisId: Number(jenisId),
-      },
+      data: dataBaru,
       include: relasi,
     });
+
     sukses(res, 200, "Tanaman berhasil diubah", data);
   } catch (err) {
     next(err);
