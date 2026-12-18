@@ -6,6 +6,8 @@ const relasi = {
   user: { select: { id: true, nama: true } },
 };
 
+const lokasiFoto = (file) => (file ? `uploads/${file.filename}` : null);
+
 const ambilSemua = async (req, res, next) => {
   try {
     const data = await prisma.tanaman.findMany({
@@ -34,6 +36,7 @@ const ambilSatu = async (req, res, next) => {
 };
 
 const tambah = async (req, res, next) => {
+  const fotoBaru = lokasiFoto(req.file);
   try {
     const { nama, jumlah, jenisId } = req.body;
     const data = await prisma.tanaman.create({
@@ -42,6 +45,7 @@ const tambah = async (req, res, next) => {
         jumlah,
         jenisId,
         userId: req.user.id,
+        foto: fotoBaru,
       },
       include: relasi,
     });
