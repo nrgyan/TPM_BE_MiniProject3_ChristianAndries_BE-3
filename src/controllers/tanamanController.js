@@ -42,8 +42,8 @@ const tambah = async (req, res, next) => {
     const data = await prisma.tanaman.create({
       data: {
         nama: nama.trim(),
-        jumlah,
-        jenisId,
+        jumlah: Number(jumlah),
+        jenisId: Number(jenisId),
         userId: req.user.id,
         foto: fotoBaru,
       },
@@ -62,8 +62,8 @@ const ubah = async (req, res, next) => {
       where: { id: req.tanaman.id },
       data: {
         nama: nama.trim(),
-        jumlah,
-        jenisId,
+        jumlah: Number(jumlah),
+        jenisId: Number(jenisId),
       },
       include: relasi,
     });

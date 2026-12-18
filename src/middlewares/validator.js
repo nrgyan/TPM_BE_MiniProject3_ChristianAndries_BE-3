@@ -4,7 +4,10 @@ const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const teksKosong = (nilai) => typeof nilai !== "string" || nilai.trim() === "";
 
-const bukanAngkaBulat = (nilai) => typeof nilai !== "number" || !Number.isInteger(nilai);
+const bukanAngkaBulat = (nilai) => {
+  if (typeof nilai === "boolean" || nilai === null || nilai === "") return true;
+  return !Number.isInteger(Number(nilai));
+};
 
 const cekId = (req, res, next) => {
   const id = Number(req.params.id);
@@ -52,10 +55,10 @@ const validasiTanaman = (req, res, next) => {
   if (bukanAngkaBulat(jenisId)) {
     return gagal(res, 400, "Jenis tanaman harus dipilih");
   }
-  if (bukanAngkaBulat(jumlah) || jumlah < 1) {
+  if (bukanAngkaBulat(jumlah) || Number(jumlah) < 1) {
     return gagal(res, 400, "Jumlah pot minimal 1");
   }
-  if (jumlah > 20) {
+  if (Number(jumlah) > 20) {
     return gagal(res, 400, "Jumlah pot maksimal 20");
   }
   next();
