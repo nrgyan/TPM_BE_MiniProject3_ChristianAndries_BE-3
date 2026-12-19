@@ -2,6 +2,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const prisma = require("../utils/prismaClient");
 const config = require("../config/app.config");
+const { kirimEmailSelamatDatang } = require("../config/mailer");
 const { sukses, gagal } = require("../utils/response");
 
 const register = async (req, res, next) => {
@@ -19,6 +20,8 @@ const register = async (req, res, next) => {
       data: { nama, email, password: passwordHash },
       select: { id: true, nama: true, email: true, createdAt: true },
     });
+
+    kirimEmailSelamatDatang(user);
 
     sukses(res, 201, "Registrasi berhasil, silakan login", user);
   } catch (err) {
