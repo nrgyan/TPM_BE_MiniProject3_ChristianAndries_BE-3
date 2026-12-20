@@ -1531,6 +1531,63 @@
           }
         }
       ]
+    },
+    {
+      "name": "5. Rate Limit",
+      "item": [
+        {
+          "name": "Login gagal berulang kena rate limit",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "for (let i = 0; i < 5; i++) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.collectionVariables.get(\"baseUrl\") + \"/auth/login\",",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({ email: pm.collectionVariables.get(\"emailA\"), password: \"salah\" + i }) }",
+                  "    }, function () {});",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 429\", function () {",
+                  "    pm.response.to.have.status(429);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"tebak-tebakan\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Sebelum request ini dikirim, script mengirim 5 percobaan login yang salah. Jalankan paling akhir, lalu restart server sebelum menjalankan collection lagi."
+          }
+        }
+      ]
     }
   ],
   "variable": [
