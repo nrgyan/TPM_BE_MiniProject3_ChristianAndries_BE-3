@@ -52,6 +52,7 @@ const tambah = async (req, res, next) => {
     });
     sukses(res, 201, "Tanaman berhasil ditambahkan", data);
   } catch (err) {
+    // simpan ke database gagal, foto yang terlanjur diupload ikut dihapus
     await hapusFile(fotoBaru);
     next(err);
   }
@@ -77,6 +78,7 @@ const ubah = async (req, res, next) => {
       include: relasi,
     });
 
+    // foto lama dibersihkan setelah data baru berhasil disimpan
     if (fotoBaru && fotoLama) {
       await hapusFile(fotoLama);
     }
