@@ -84,6 +84,17 @@ Dari seeder akan terbuat satu akun demo yang sudah memiliki 20 tanaman awal.
 - Email: `demo@kebunkecilku.com`
 - Password: `demo12345`
 
+## Pengujian API
+
+1. Import `postman_collection.json` ke Postman.
+2. Buka Settings di Postman lalu ubah Working Directory ke folder project ini, supaya file di `contoh-file/` terbaca waktu request upload dijalankan.
+3. Apabila `JWT_SECRET` di `.env` diganti, variabel `jwtSecret` di collection juga harus disamakan karena dipakai untuk membuat token kedaluwarsa di salah satu skenario.
+4. Collection dijalankan berurutan dari atas sampai bawah.
+
+Total ada 43 request di dalamnya, mengikuti alur mulai dari register dan login lalu akses route yang dilindungi dan upload foto sampai cek ownership. Kasus gagal juga ikut di uji. Contohnya email yang sudah terdaftar, password salah, token tidak ada atau kedaluwarsa, file yang bukan gambar, foto lebih dari 2 MB, sampai user lain yang mencoba mengubah tanaman.
+
+Yang terakhir justru sengaja dibuat untuk memicu rate limit login, jadi server harus di-restart dulu sebelum collection dijalankan lagi.
+
 ## Catatan
 
 Form login belum ada di halaman folder `frontend/`. Sementara ini halamannya cuma bisa dipakai untuk melihat daftar tanaman, sedangkan tambah, ubah, dan hapus tanaman di lakukan lewat Postman.
