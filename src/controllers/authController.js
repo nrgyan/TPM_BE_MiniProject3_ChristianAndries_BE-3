@@ -52,8 +52,13 @@ const login = async (req, res, next) => {
   }
 };
 
-const profil = (req, res) => {
-  sukses(res, 200, "Berhasil mengambil profil", req.user);
+const profil = async (req, res, next) => {
+  try {
+    const jumlahTanaman = await prisma.tanaman.count({ where: { userId: req.user.id } });
+    sukses(res, 200, "Berhasil mengambil profil", { ...req.user, jumlahTanaman });
+  } catch (err) {
+    next(err);
+  }
 };
 
 module.exports = { register, login, profil };
